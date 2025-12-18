@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Varun Edits | Professional VFX & Video Editing Courses</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/svg+xml" href="https://raw.githubusercontent.com/ambi0452/VarunStudios/4e81662ce72bd3085dbb0cc6f69340b1a9ff60aa/logoweb.svg">
+    
+    <!-- Preconnect for better performance -->
+    <link rel="preconnect" href="https://assets.mixkit.co">
+    
+    <style>
+        /* === ROOT & BASE STYLES === */
+        :root {
+            --primary-dark: #0a0a12;
+            --secondary-dark: #12121f;
+            --accent: #FF6B35;
+            --accent-light: #FF8E53;
+            --accent-blue: #4A6FFF;
+            --accent-glow: rgba(255, 107, 53, 0.25);
+            --text-light: #ffffff;
+            --text-gray: #ccccd5;
+            --card-bg: rgba(25, 25, 40, 0.7);
+            --border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+        }
+
+        body {
+            background-color: var(--primary-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background: radial-gradient(ellipse at top, var(--secondary-dark) 0%, var(--primary-dark) 70%);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        h1, h2, h3 {
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 3.5rem;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-light));
+            border-radius: 2px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            color: white;
+            padding: 16px 34px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 20px var(--accent-glow);
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px var(--accent-glow);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            box-shadow: none;
+        }
+        .btn-outline:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        /* === NAVBAR === */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(10, 10, 18, 0.95);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            padding: 18px 0;
+            border-bottom: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+        .navbar.scrolled {
+            background-color: rgba(10, 10, 18, 0.98);
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 12px;
+        }
+        .logo-img {
+            height: 40px;
+            width: auto;
+            filter: drop-shadow(0 2px 4px rgba(255, 107, 53, 0.3));
+        }
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: white;
+            letter-spacing: -0.5px;
+        }
+        .logo-text span {
+            color: var(--accent);
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        .nav-links a {
+            color: var(--text-gray);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            font-size: 1rem;
+            position: relative;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--accent);
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+        .nav-links a:hover::after, .nav-links a.active::after {
+            width: 100%;
+        }
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .mobile-menu-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* === HERO SECTION WITH VIDEO BACKGROUND === */
+        .hero {
+            padding-top: 160px;
+            text-align: center;
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        /* Video Background Container */
+        .video-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            background: var(--primary-dark); /* Fallback color */
+        }
+        
+        .video-background video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.5;
+            filter: brightness(0.6) contrast(1.2) saturate(1.2);
+        }
+        
+        /* Animated gradient overlay over video */
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, 
+                rgba(10, 10, 18, 0.85) 0%, 
+                rgba(10, 10, 18, 0.75) 50%,
+                rgba(10, 10, 18, 0.9) 100%);
+            z-index: 1;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            padding: 0 20px;
+        }
+        
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 25px;
+            background: linear-gradient(to right, #fff 10%, var(--accent) 40%, var(--accent-blue) 70%, #fff 90%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: shine 4s linear infinite;
+            text-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--text-gray);
+            max-width: 700px;
+            margin: 0 auto 40px;
+            line-height: 1.7;
+            font-weight: 300;
+        }
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 50px 0 40px;
+            flex-wrap: wrap;
+        }
+        .hero-stat {
+            text-align: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            min-width: 150px;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s ease;
+        }
+        .hero-stat:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+        .hero-stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent);
+            line-height: 1;
+            display: block;
+        }
+        .hero-stat-label {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            margin-top: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        /* === ABOUT SECTION === */
+        #about {
+            background-color: var(--secondary-dark);
+            border-radius: 30px;
+            margin: 40px 20px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+        #about::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 0;
+        }
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        .about-img {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.6);
+            border: 5px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            transition: transform 0.5s ease;
+        }
+        .about-img:hover {
+            transform: translateY(-10px) rotate(1deg);
+        }
+        .about-img::after {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: -10px;
+            bottom: -10px;
+            background: linear-gradient(45deg, var(--accent), transparent);
+            border-radius: 20px;
+            z-index: -1;
+            opacity: 0.5;
+        }
+        .profile-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.7s ease;
+        }
+        .about-img:hover .profile-image {
+            transform: scale(1.05);
+        }
+        .about-text h3 {
+            font-size: 2.4rem;
+            margin-bottom: 25px;
+            color: white;
+            position: relative;
+            display: inline-block;
+        }
+        .about-text h3::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+        .about-text p {
+            margin-bottom: 25px;
+            color: var(--text-gray);
+            font-size: 1.15rem;
+            line-height: 1.8;
+        }
+        .about-text strong {
+            color: var(--accent);
+            font-weight: 600;
+        }
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid var(--border-color);
+        }
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+            transition: transform 0.3s ease;
+        }
+        .stat-item:hover {
+            transform: translateY(-5px);
+        }
+        .stat-number {
+            display: block;
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--accent);
+            line-height: 1;
+            text-shadow: 0 5px 15px var(--accent-glow);
+        }
+        .stat-label {
+            font-size: 1rem;
+            color: var(--text-gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 12px;
+        }
+
+        /* === COURSES SECTION === */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 35px;
+        }
+        .course-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 40px 35px;
+            border: 1px solid var(--border-color);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .course-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.03), transparent);
+            transition: left 0.7s ease;
+        }
+        .course-card:hover::before {
+            left: 100%;
+        }
+        .course-card:hover {
+            transform: translateY(-15px);
+            border-color: var(--accent);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+        }
+        .course-icon {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 25px;
+            display: inline-block;
+            padding: 15px;
+            background: rgba(255, 107, 53, 0.1);
+            border-radius: 15px;
+        }
+        .course-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+        .course-card p {
+            color: var(--text-gray);
+            margin-bottom: 30px;
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+        .course-features {
+            list-style: none;
+            margin: 25px 0 30px;
+        }
+        .course-features li {
+            padding: 8px 0;
+            color: var(--text-gray);
+            position: relative;
+            padding-left: 25px;
+        }
+        .course-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+        .course-price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: white;
+            margin: 30px 0;
+        }
+        .course-price span {
+            font-size: 1.1rem;
+            color: var(--text-gray);
+            font-weight: normal;
+        }
+
+        /* === TOOLS SECTION === */
+        .tools-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 25px;
+            margin-top: 50px;
+        }
+        .tool-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 25px 20px;
+            text-align: center;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .tool-item:hover {
+            border-color: var(--accent);
+            transform: translateY(-8px);
+            background: rgba(255, 107, 53, 0.08);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        .tool-item i {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 15px;
+            height: 60px;
+            width: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 107, 53, 0.1);
+            border-radius: 15px;
+        }
+        .tool-item h4 {
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        /* === TESTIMONIALS === */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+        }
+        .testimonial-card {
+            background: var(--card-bg);
+            border-radius: 25px;
+            padding: 35px 30px;
+            border: 1px solid var(--border-color);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            left: 25px;
+            font-size: 6rem;
+            color: rgba(255, 107, 53, 0.1);
+            font-family: Georgia, serif;
+            line-height: 1;
+            z-index: 0;
+        }
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 30px;
+            color: var(--text-gray);
+            position: relative;
+            padding-left: 20px;
+            border-left: 3px solid var(--accent);
+            line-height: 1.8;
+            font-size: 1.05rem;
+            z-index: 1;
+        }
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--accent-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 20px;
+            color: white;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        .stars {
+            color: #FFD700;
+            margin-bottom: 15px;
+            font-size: 1rem;
+        }
+
+        /* === CONTACT SECTION === */
+        #contact {
+            text-align: center;
+            background-color: var(--secondary-dark);
+            border-radius: 30px;
+            margin: 60px 20px;
+            padding: 70px 20px;
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+        #contact::before {
+            content: '';
+            position: absolute;
+            bottom: -100px;
+            left: -100px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 0;
+        }
+        #contact .container {
+            position: relative;
+            z-index: 1;
+        }
+        .contact-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 50px;
+        }
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 20px 30px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s;
+            min-width: 250px;
+            justify-content: flex-start;
+        }
+        .contact-link:hover {
+            background: rgba(255, 107, 53, 0.1);
+            border-color: var(--accent);
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        .contact-link i {
+            color: var(--accent);
+            font-size: 1.5rem;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 107, 53, 0.1);
+            border-radius: 10px;
+        }
+        .contact-info {
+            text-align: left;
+        }
+        .contact-info strong {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--accent);
+        }
+
+        /* === FOOTER === */
+        footer {
+            text-align: center;
+            padding: 60px 0 40px;
+            color: var(--text-gray);
+            border-top: 1px solid var(--border-color);
+            margin-top: 80px;
+        }
+        .footer-logo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 30px;
+            gap: 12px;
+        }
+        .footer-logo-img {
+            height: 45px;
+            width: auto;
+            filter: drop-shadow(0 2px 4px rgba(255, 107, 53, 0.3));
+        }
+        .footer-logo-text {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: white;
+        }
+        .footer-logo-text span {
+            color: var(--accent);
+        }
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin: 40px 0;
+        }
+        .social-links a {
+            color: var(--text-gray);
+            font-size: 1.5rem;
+            transition: all 0.3s;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.03);
+        }
+        .social-links a:hover {
+            color: var(--accent);
+            transform: translateY(-5px);
+            background: rgba(255, 107, 53, 0.1);
+        }
+
+        /* === RESPONSIVE DESIGN === */
+        @media (max-width: 1100px) {
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            .about-content {
+                gap: 40px;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+            .about-img {
+                max-width: 500px;
+                margin: 0 auto;
+            }
+            .hero h1 {
+                font-size: 3rem;
+            }
+            .hero-subtitle {
+                font-size: 1.3rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: rgba(10, 10, 18, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 30px 20px;
+                text-align: center;
+                border-top: 1px solid var(--border-color);
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+                z-index: 999;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+            .hero {
+                padding-top: 140px;
+                min-height: 90vh;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            .hero-stats {
+                gap: 20px;
+            }
+            .hero-stat {
+                min-width: 120px;
+                padding: 15px;
+            }
+            .hero-stat-number {
+                font-size: 2rem;
+            }
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+            .stats {
+                flex-direction: column;
+                gap: 30px;
+            }
+            .section-title {
+                font-size: 2.3rem;
+            }
+            .course-card, .testimonial-card {
+                padding: 30px 25px;
+            }
+            .tools-container {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 20px;
+            }
+            .contact-link {
+                min-width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .course-card, .testimonial-card {
+                padding: 25px 20px;
+            }
+            .tools-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+            .tool-item {
+                padding: 20px 15px;
+            }
+            .tool-item i {
+                font-size: 2rem;
+                height: 50px;
+                width: 50px;
+            }
+            .contact-link {
+                padding: 15px 20px;
+            }
+            .logo-text {
+                font-size: 1.3rem;
+            }
+            .footer-logo-text {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <img src="https://raw.githubusercontent.com/ambi0452/VarunStudios/4e81662ce72bd3085dbb0cc6f69340b1a9ff60aa/logoweb.svg" 
+                     alt="Varun Edits Logo" class="logo-img">
+                <div class="logo-text">Varun<span>Edits</span></div>
+            </a>
+            <button class="mobile-menu-btn" id="menuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#courses">Courses</a></li>
+                <li><a href="#tools">Tools</a></li>
+                <li><a href="#testimonials">Reviews</a></li>
+                <li><a href="#contact" class="btn">Enroll Now</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Video Background -->
+    <section class="hero" id="home">
+        <div class="video-background">
+            <!-- Professional video editing demo video (optimized) -->
+            <video id="heroVideo" autoplay muted loop playsinline 
+                   poster="https://images.pexels.com/photos/57690/pexels-photo-57690.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&dpr=2">
+                <!-- Using a more relevant video about video editing -->
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-hands-of-a-man-using-a-laptop-close-up-4392-large.mp4" type="video/mp4">
+                <!-- Fallback image if video doesn't load -->
+                <img src="https://images.pexels.com/photos/57690/pexels-photo-57690.jpeg" alt="Video editing workspace">
+            </video>
+            <div class="video-overlay"></div>
+        </div>
+        
+        <div class="container hero-content">
+            <h1>Master VFX & AI Video Editing</h1>
+            <p class="hero-subtitle">Transform your creative vision into reality. Learn professional VFX, cinematic editing, and cutting-edge AI tools from an industry expert. Build a future-proof skillset.</p>
+            
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <span class="hero-stat-number">5+</span>
+                    <span class="hero-stat-label">Years Experience</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number">500+</span>
+                    <span class="hero-stat-label">Students Trained</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number">₹599</span>
+                    <span class="hero-stat-label">Course Price</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number">24/7</span>
+                    <span class="hero-stat-label">Support</span>
+                </div>
+            </div>
+            
+            <div class="hero-btns">
+                <a href="#courses" class="btn"><i class="fas fa-graduation-cap"></i> Explore Courses</a>
+                <a href="#contact" class="btn btn-outline"><i class="fas fa-play-circle"></i> Watch Demo</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section - CORRECTED VERSION -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">👤 About Varun</h2>
+            <div class="about-content">
+                <div class="about-img">
+                    <img 
+                      src="https://github.com/ambi0452/VarunStudios/blob/main/Varunwebpg.webp?raw=true" 
+                      alt="Varun - VFX Artist & Video Editing Expert"
+                      class="profile-image"
+                      width="400"
+                      height="500"
+                      loading="lazy"
+                    >
+                </div>
+                <div class="about-text">
+                    <h3>VFX Artist & Video Editing Mentor</h3>
+                    <p>
+                        I am <strong>Varun</strong>, a professional <strong>VFX Artist and Video Editor</strong> with <strong>5+ years</strong> of hands-on industry experience. I specialize in teaching aspiring creators and students how to produce stunning visual content using advanced VFX techniques, professional video editing, cinematic storytelling, and modern AI-powered tools.
+                    </p>
+                    <p>
+                        My teaching approach blends traditional editing fundamentals with cutting-edge AI workflows, empowering creators to work smarter, faster, and more creatively. I focus on practical, real-world techniques that you can apply immediately to your projects.
+                    </p>
+                    <p>
+                        Beyond just teaching software, I help develop your <strong>creative thinking</strong>, <strong>cinematic vision</strong>, and <strong>professional workflow</strong>—ensuring you become industry-ready and future-proof in the rapidly evolving world of digital content creation.
+                    </p>
+                    
+                    <div class="stats">
+                        <div class="stat-item">
+                            <span class="stat-number">5+</span>
+                            <span class="stat-label">Years Experience</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">500+</span>
+                            <span class="stat-label">Students Trained</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">100%</span>
+                            <span class="stat-label">Practical Focus</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses">
+        <div class="container">
+            <h2 class="section-title">🎓 Masterclass Courses</h2>
+            <div class="courses-grid">
+                <div class="course-card">
+                    <div class="course-icon"><i class="fas fa-film"></i></div>
+                    <h3>VFX & Video Editing Pro</h3>
+                    <p>From zero to hero. Master Premiere Pro, After Effects, color grading, and visual effects for film and social media. Includes real-world projects.</p>
+                    <ul class="course-features">
+                        <li>Complete Premiere Pro mastery</li>
+                        <li>After Effects VFX techniques</li>
+                        <li>Professional color grading</li>
+                        <li>Real client projects</li>
+                    </ul>
+                    <div class="course-price">₹599 <span>Lifetime Access</span></div>
+                    <a href="#contact" class="btn">Enroll Now</a>
+                </div>
+                <div class="course-card">
+                    <div class="course-icon"><i class="fas fa-robot"></i></div>
+                    <h3>AI Video Creation Suite</h3>
+                    <p>Harness AI tools like Flow, Kling, and Topaz. Automate editing, generate footage, and create stunning content 10x faster.</p>
+                    <ul class="course-features">
+                        <li>Flow & Kling AI mastery</li>
+                        <li>Topaz AI for enhancement</li>
+                        <li>Automated workflows</li>
+                        <li>AI content generation</li>
+                    </ul>
+                    <div class="course-price">₹599 <span>Lifetime Access</span></div>
+                    <a href="#contact" class="btn">Enroll Now</a>
+                </div>
+                <div class="course-card">
+                    <div class="course-icon"><i class="fas fa-certificate"></i></div>
+                    <h3>Cinematic Storytelling</h3>
+                    <p>Learn script writing, shot composition, and narrative techniques. Transform raw footage into compelling visual stories.</p>
+                    <ul class="course-features">
+                        <li>Professional script writing</li>
+                        <li>Cinematic shot composition</li>
+                        <li>Narrative storytelling</li>
+                        <li>Portfolio development</li>
+                    </ul>
+                    <div class="course-price">₹599 <span>Lifetime Access</span></div>
+                    <a href="#contact" class="btn">Enroll Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tools Section -->
+    <section id="tools">
+        <div class="container">
+            <h2 class="section-title">🛠️ Tools You'll Master</h2>
+            <div class="tools-container">
+                <div class="tool-item">
+                    <i class="fab fa-adobe"></i>
+                    <h4>Premiere Pro</h4>
+                </div>
+                <div class="tool-item">
+                    <i class="fas fa-wave-square"></i>
+                    <h4>After Effects</h4>
+                </div>
+                <div class="tool-item">
+                    <i class="fas fa-palette"></i>
+                    <h4>Photoshop</h4>
+                </div>
+                <div class="tool-item">
+                    <i class="fas fa-brain"></i>
+                    <h4>Flow AI</h4>
+                </div>
+                <div class="tool-item">
+                    <i class="fas fa-bolt"></i>
+                    <h4>Kling AI</h4>
+                </div>
+                <div class="tool-item">
+                    <i class="fas fa-magic"></i>
+                    <h4>Topaz AI</h4>
+                </div>
+                <div class="tool-item">
+                    <i class="fas fa-sliders-h"></i>
+                    <h4>Color Grading</h4>
+                </div>
+                <div class="tool-item">
+                    <i class="fas fa-scroll"></i>
+                    <h4>Script Writing</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials">
+        <div class="container">
+            <h2 class="section-title">⭐ Student Success Stories</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Varun's course changed everything. The AI workflows cut my editing time in half. My YouTube channel grew from 1k to 50k subscribers in 6 months!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">AS</div>
+                        <div>
+                            <h4>Aman Sharma</h4>
+                            <p>YouTube Creator | 50K+ Subs</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"The practical, project-based approach is gold. I went from a complete beginner to landing freelance VFX projects. Worth every rupee!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">NV</div>
+                        <div>
+                            <h4>Neha Verma</h4>
+                            <p>Freelance Video Editor</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Finally a course that focuses on the creative process, not just buttons. The cinematic storytelling module alone was a game-changer for my films."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">RS</div>
+                        <div>
+                            <h4>Rahul Singh</h4>
+                            <p>Filmmaker & Director</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">📞 Ready to Transform Your Skills?</h2>
+            <p style="font-size: 1.3rem; color: var(--text-gray); max-width: 800px; margin: 0 auto 40px; line-height: 1.8;">
+                Have questions or ready to enroll? Get in touch for course details, payment links, and personalized guidance. Start your journey today!
+            </p>
+            <div class="contact-links">
+                <a href="mailto:happyteamvlog@gmail.com" class="contact-link">
+                    <i class="fas fa-envelope"></i>
+                    <div class="contact-info">
+                        <strong>Email</strong>
+                        <span>happyteamvlog@gmail.com</span>
+                    </div>
+                </a>
+                <a href="tel:+919105463369" class="contact-link">
+                    <i class="fas fa-phone"></i>
+                    <div class="contact-info">
+                        <strong>Phone / WhatsApp</strong>
+                        <span>+91 9105463369</span>
+                    </div>
+                </a>
+                <a href="https://instagram.com/thisvarun44" target="_blank" class="contact-link">
+                    <i class="fab fa-instagram"></i>
+                    <div class="contact-info">
+                        <strong>Instagram</strong>
+                        <span>@thisvarun44</span>
+                    </div>
+                </a>
+                <a href="https://wa.me/919105463369" target="_blank" class="contact-link">
+                    <i class="fab fa-whatsapp"></i>
+                    <div class="contact-info">
+                        <strong>WhatsApp Direct</strong>
+                        <span>Click to Chat</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-logo">
+                <img src="https://raw.githubusercontent.com/ambi0452/VarunStudios/4e81662ce72bd3085dbb0cc6f69340b1a9ff60aa/logoweb.svg" 
+                     alt="Varun Edits Logo" class="footer-logo-img">
+                <div class="footer-logo-text">Varun<span>Edits</span></div>
+            </div>
+            
+            <div class="social-links">
+                <a href="https://instagram.com/thisvarun44" target="_blank" title="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://youtube.com" target="_blank" title="YouTube">
+                    <i class="fab fa-youtube"></i>
+                </a>
+                <a href="mailto:happyteamvlog@gmail.com" title="Email">
+                    <i class="fas fa-envelope"></i>
+                </a>
+                <a href="https://wa.me/919105463369" target="_blank" title="WhatsApp">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+            </div>
+            
+            <p>© <span id="currentYear"></span> Varun Edits. All rights reserved.</p>
+            <p style="margin-top: 15px; font-size: 0.95rem; color: #999; max-width: 500px; margin-left: auto; margin-right: auto;">
+                Professional VFX & Video Editing Education | Transform Your Creative Skills
+            </p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menuBtn');
+        const navLinks = document.getElementById('navLinks');
+        menuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            menuBtn.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                menuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        // Smooth Scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Set current year in footer
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Video performance optimization
+        const heroVideo = document.getElementById('heroVideo');
+        
+        function optimizeVideoForDevice() {
+            const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+            
+            if (isMobile) {
+                // On mobile, ensure video is properly muted and plays
+                heroVideo.muted = true;
+                heroVideo.setAttribute('playsinline', '');
+                heroVideo.setAttribute('webkit-playsinline', '');
+                
+                // Try to play the video (required for some mobile browsers)
+                const playPromise = heroVideo.play();
+                if (playPromise !== undefined) {
+                    playPromise.catch(() => {
+                        // Video autoplay was prevented
+                        console.log('Video autoplay prevented on mobile');
+                    });
+                }
+            }
+        }
+
+        // Active link highlighting based on scroll
+        function highlightActiveLink() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-links a');
+            
+            const scrollPosition = window.scrollY + 100;
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                const sectionId = section.getAttribute('id');
+                
+                if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${sectionId}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }
+
+        // Handle video loading errors
+        if (heroVideo) {
+            heroVideo.addEventListener('error', function() {
+                console.log('Video failed to load, showing fallback image');
+                // Show the poster image more prominently
+                this.style.display = 'none';
+            });
+            
+            // Ensure video plays on load
+            heroVideo.addEventListener('loadeddata', function() {
+                const playPromise = this.play();
+                if (playPromise !== undefined) {
+                    playPromise.catch(() => {
+                        console.log('Video play was prevented');
+                    });
+                }
+            });
+        }
+
+        // Initialize everything when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            optimizeVideoForDevice();
+            highlightActiveLink();
+            
+            // Update active link on scroll
+            window.addEventListener('scroll', highlightActiveLink);
+            
+            // Ensure video is playing (retry if needed)
+            if (heroVideo && heroVideo.paused) {
+                setTimeout(() => {
+                    heroVideo.play().catch(e => {
+                        console.log('Video play retry failed:', e.message);
+                    });
+                }, 1000);
+            }
+        });
+    </script>
+</body>
+</html>
